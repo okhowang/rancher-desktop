@@ -64,7 +64,7 @@ export default defineComponent({
       for (const [name, value] of Object.entries(this.integrations)) {
         if (typeof value === 'boolean') {
           if (value === this.busy[name]) {
-            this.$delete(this.busy, name);
+            delete this.busy[name];
           }
           results.push({
             name, value, disabled: name in this.busy, description: '',
@@ -73,7 +73,7 @@ export default defineComponent({
           results.push({
             name, value: false, disabled: true, description: value,
           });
-          this.$delete(this.busy, name);
+          delete this.busy[name];
         }
       }
 
@@ -83,7 +83,7 @@ export default defineComponent({
 
   methods: {
     toggleIntegration(name: string, value: boolean) {
-      this.busy.name = value;
+      this.busy[name] = value;
       this.$emit('integration-set', name, value);
     },
   },
